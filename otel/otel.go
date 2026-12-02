@@ -9,6 +9,7 @@ import (
 
 	"github.com/itsLeonB/ezutil/v2"
 	ezerolog "github.com/itsLeonB/ezutil/v2/zerolog"
+	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/log"
 	"go.opentelemetry.io/otel/log/global"
 )
@@ -30,7 +31,7 @@ func (w *otelWriter) Write(p []byte) (int, error) {
 func (w *otelWriter) WriteWithContext(ctx context.Context, p []byte) (int, error) {
 	record := log.Record{}
 	record.SetTimestamp(time.Now())
-	record.SetBody(log.StringValue(string(p)))
+	record.SetBody(attribute.StringValue(string(p)))
 	w.logger.Emit(ctx, record)
 	return len(p), nil
 }
